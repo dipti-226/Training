@@ -1,0 +1,7 @@
+<app-header></app-header>
+
+<main class="container">
+  <app-user-form (userCreated)="addUser($event)" />
+
+  <app-user-list [users]="users" />
+</main>

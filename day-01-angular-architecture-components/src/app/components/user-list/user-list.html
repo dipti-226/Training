@@ -1,0 +1,42 @@
+<section class="card">
+  <div class="section-header">
+    <div>
+      <h2>Users</h2>
+      <p>Registered users in the application</p>
+    </div>
+  </div>
+
+  @if (users.length === 0) {
+    <div class="empty-state">
+      <p>No users available.</p>
+    </div>
+  } @else {
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (user of users; track user.id) {
+            <tr appHighlight>
+              <td>{{ user.id }}</td>
+              <td>{{ user.name }}</td>
+              <td>{{ user.email }}</td>
+              <td>
+                <span class="role">
+                  {{ user.role }}
+                </span>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>
