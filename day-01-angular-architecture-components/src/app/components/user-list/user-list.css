@@ -70,3 +70,30 @@ tbody tr {
   text-align: center;
   color: #6b7280;
 }
+
+
+.day-two-demo {
+  margin-top: 30px;
+  padding-top: 24px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.day-two-demo h3 {
+  margin: 0 0 16px;
+  font-size: 18px;
+}
+
+.demo-message {
+  margin: 0 0 14px;
+  color: #4b5563;
+}
+
+.demo-list {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.demo-list li {
+  margin-bottom: 8px;
+  color: #4b5563;
+}

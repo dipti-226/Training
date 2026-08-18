@@ -26,11 +26,11 @@
           @for (user of users; track user.id) {
             <tr appHighlight>
               <td>{{ user.id }}</td>
-              <td>{{ user.name }}</td>
+              <td>{{ user.name | capitalize }}</td>
               <td>{{ user.email }}</td>
               <td>
                 <span class="role">
-                  {{ user.role }}
+                  {{ user.role | capitalize }}
                 </span>
               </td>
             </tr>
@@ -39,4 +39,26 @@
       </table>
     </div>
   }
+
+  <div class="day-two-demo">
+    <h3>Day 2 — Template Syntax Demo</h3>
+
+    <div *ngIf="users.length > 0; else noUsers">
+      <p class="demo-message">
+        Total registered users: {{ users.length }}
+      </p>
+
+      <ul class="demo-list">
+        <li *ngFor="let user of users">
+          {{ user.name | capitalize }} — {{ user.role | capitalize }}
+        </li>
+      </ul>
+    </div>
+
+    <ng-template #noUsers>
+      <p class="demo-message">
+        The user list is currently empty.
+      </p>
+    </ng-template>
+  </div>
 </section>

@@ -1,5 +1,7 @@
 import { Component, Input } from '@angular/core';
+import { NgFor, NgIf } from '@angular/common';
 import { HighlightDirective } from '../../directives/highlight';
+import { CapitalizePipe } from '../../pipes/capitalize-pipe';
 
 interface User {
   id: number;
@@ -10,7 +12,7 @@ interface User {
 
 @Component({
   selector: 'app-user-list',
-  imports: [HighlightDirective],
+  imports: [ NgIf,NgFor,HighlightDirective,CapitalizePipe],
   templateUrl: './user-list.html',
   styleUrl: './user-list.css'
 })
