@@ -61,4 +61,71 @@
       </p>
     </ng-template>
   </div>
+
+
+  <div class="day-three-api">
+  <div class="api-header">
+    <div>
+      <h3>Day 3 — API Users</h3>
+      <p>Users fetched from JSONPlaceholder using Angular HttpClient.</p>
+    </div>
+
+    <button
+      type="button"
+      class="reload-button"
+      (click)="loadApiUsers()"
+      [disabled]="isLoading"
+    >
+      {{ isLoading ? 'Loading...' : 'Reload Users' }}
+    </button>
+  </div>
+
+  @if (isLoading) {
+    <div class="api-status">
+      <p>Loading users from API...</p>
+    </div>
+  }
+
+  @if (apiError) {
+    <div class="api-error">
+      <p>{{ apiError }}</p>
+
+      <button
+        type="button"
+        class="retry-button"
+        (click)="loadApiUsers()"
+      >
+        Try Again
+      </button>
+    </div>
+  }
+
+  @if (!isLoading && !apiError && apiUsers.length > 0) {
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Company</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (user of apiUsers; track user.id) {
+            <tr>
+              <td>{{ user.id }}</td>
+              <td>{{ user.name | capitalize }}</td>
+              <td>{{ user.username }}</td>
+              <td>{{ user.email }}</td>
+              <td>{{ user.company.name | capitalize }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>
 </section>
