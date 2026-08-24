@@ -1,0 +1,54 @@
+<div class="task-container">
+
+  <h2>Task Management</h2>
+
+  <div class="task-input">
+
+    <input
+      #taskInput
+      type="text"
+      placeholder="Enter task"
+    />
+
+    <button
+      (click)="addNewTask(taskInput.value); taskInput.value = ''">
+      Add Task
+    </button>
+
+  </div>
+
+  <div class="task-list">
+
+    @for (task of tasks$ | async; track task.id) {
+
+      <div class="task-item">
+
+        <input
+          type="checkbox"
+          [checked]="task.completed"
+          (change)="toggleTask(task.id)"
+        />
+
+        <span
+          [class.completed]="task.completed">
+          {{ task.title }}
+        </span>
+
+        <button
+          (click)="deleteTask(task.id)">
+          Delete
+        </button>
+
+      </div>
+
+    }
+
+  </div>
+
+  <button
+    class="clear-button"
+    (click)="clearAllTasks()">
+    Clear All
+  </button>
+
+</div>

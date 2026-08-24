@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { HeaderComponent } from './components/header/header';
 import { UserFormComponent } from './components/user-form/user-form';
 import { UserListComponent } from './components/user-list/user-list';
-
+import { TaskComponent } from './task/task';
 interface User {
   id: number;
   name: string;
@@ -15,7 +15,8 @@ interface User {
   imports: [
     HeaderComponent,
     UserFormComponent,
-    UserListComponent
+    UserListComponent,
+    TaskComponent
   ],
   templateUrl: './app.html',
   styleUrl: './app.css'
